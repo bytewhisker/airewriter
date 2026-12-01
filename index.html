@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── Primary SEO ── -->
+  <title>AI Rewriter — Offline AI Text Rewriter for Windows | Ctrl+Space</title>
+  <meta name="description" content="Select any text in any Windows app, press Ctrl+Space, and rewrite it instantly — fix grammar, change tone, shorten, translate. Runs 100% offline. Free version + Pro." />
+  <meta name="keywords" content="AI Rewriter, offline AI, text rewriter, grammar fixer, writing assistant, Windows app, rewrite text, Ctrl Space, Bangla rewriter, Banglish, private AI" />
+  <meta name="author" content="Md Mahadi" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://airewriterpro.vercel.app/" />
+  <meta name="theme-color" content="#0B0A12" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://airewriterpro.vercel.app/" />
+  <meta property="og:title" content="AI Rewriter — Rewrite any text on Windows. Offline." />
+  <meta property="og:description" content="Select text anywhere, press Ctrl+Space, done. Private AI that runs on your PC." />
+  <meta property="og:image" content="https://airewriterpro.vercel.app/logo.png" />
+  <meta property="og:site_name" content="AI Rewriter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Rewriter — Rewrite any text on Windows. Offline." />
+  <meta name="twitter:description" content="Select text anywhere, press Ctrl+Space, done. Private AI that runs on your PC." />
+  <meta name="twitter:image" content="https://airewriterpro.vercel.app/logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Rewriter",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro (lifetime)", "price": "19", "priceCurrency": "USD" }
+    ],
+    "description": "Offline AI writing assistant for Windows. Select any text, press Ctrl+Space, and rewrite, fix grammar or change tone instantly.",
+    "author": { "@type": "Person", "name": "Md Mahadi" },
+    "image": "https://airewriterpro.vercel.app/logo.png",
+    "url": "https://airewriterpro.vercel.app/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Does AI Rewriter work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The AI model runs entirely on your PC, so your text never leaves your computer and no internet is needed." } },
+      { "@type": "Question", "name": "Does it work in every app?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. If you can select text, AI Rewriter can rewrite it: Gmail, Word, Slack, WhatsApp, Notion, browsers and more." } },
+      { "@type": "Question", "name": "Is there a free version?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You get a 3-day trial of every Pro feature, then Rewrite and Fix Grammar stay free forever." } },
+      { "@type": "Question", "name": "Why is the download about 2.5 GB?", "acceptedAnswer": { "@type": "Answer", "text": "It includes the AI model itself, which is what lets it work fully offline and privately." } }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0B0A12;
+      --bg-2: #12101C;
+      --card: #14121F;
+      --card-2: #1A1728;
+      --line: #241F38;
+      --line-2: #3B2E68;
+      --text: #EEEDF5;
+      --muted: #A6A2BD;
+      --dim: #6D6888;
+      --accent: #8B5CF6;
+      --accent-2: #7C3AED;
+      --accent-soft: #C4B5FD;
+      --ok: #6EE7B7;
+      --radius: 18px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text);
+      -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+    .container { width: min(1140px, 100% - 3rem); margin-inline: auto; }
+    section { padding: 6.5rem 0; position: relative; }
+
+    /* ---------- type ---------- */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+      color: var(--accent-soft); background: rgba(139, 92, 246, .1); border: 1px solid rgba(139, 92, 246, .25);
+      padding: .35rem .8rem; border-radius: 99px;
+    }
+    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
+    h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 800; }
+    h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; }
+    .grad {
+      background: linear-gradient(120deg, #E9DFFF 0%, #B79CFF 40%, #8B5CF6 75%, #C084FC 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+    .section-head { text-align: center; max-width: 40rem; margin: 0 auto 3.5rem; }
+    .section-head p { color: var(--muted); margin-top: 1rem; font-size: 1.05rem; }
+    .kbd {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 1.9em; height: 1.75em; padding: 0 .5em;
+      font-size: .85em; font-weight: 600; color: var(--text); background: linear-gradient(#24203A, #1A1728);
+      border: 1px solid #3A3356; border-bottom-width: 3px; border-radius: 7px; font-family: inherit; vertical-align: .1em;
+    }
+
+    /* ---------- buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem; height: 3.1rem; padding: 0 1.4rem;
+      border-radius: 12px; font-weight: 600; font-size: .98rem; cursor: pointer; border: 0; font-family: inherit;
+      transition: transform .15s var(--ease), box-shadow .2s, background .2s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary {
+      color: #fff; background: linear-gradient(135deg, #9A6BFA, #7C3AED);
+      box-shadow: 0 10px 30px -8px rgba(124, 58, 237, .7), inset 0 1px 0 rgba(255, 255, 255, .2);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 38px -8px rgba(124, 58, 237, .85), inset 0 1px 0 rgba(255, 255, 255, .25); }
+    .btn-ghost { color: var(--text); background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, .08); border-color: var(--line-2); }
+
+    /* ---------- nav ---------- */
+    .nav {
+      position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s, backdrop-filter .3s;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled { background: rgba(11, 10, 18, .72); backdrop-filter: blur(14px); border-color: var(--line); }
+    .nav .inner { display: flex; align-items: center; justify-content: space-between; height: 4.2rem; }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; letter-spacing: -.01em; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 2rem; font-size: .92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav .btn { height: 2.5rem; font-size: .88rem; padding: 0 1rem; border-radius: 10px; }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 9rem 0 5rem; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto; height: 760px; pointer-events: none;
+      background:
+        radial-gradient(600px 340px at 72% 30%, rgba(139, 92, 246, .28), transparent 70%),
+        radial-gradient(500px 300px at 20% 10%, rgba(99, 102, 241, .14), transparent 70%);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 56px 56px; mask-image: radial-gradient(ellipse at 60% 30%, #000 20%, transparent 70%);
+    }
+    .hero .grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; }
+    .hero h1 { margin: 1.4rem 0 1.3rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+    .trust { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 2rem; font-size: .85rem; color: var(--dim); }
+    .trust span { display: inline-flex; align-items: center; gap: .4rem; }
+    .trust svg { color: var(--accent-soft); }
+
+    /* ---------- live demo ---------- */
+    .demo { position: relative; }
+    .window {
+      background: #F6F5FA; color: #23202F; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .06);
+    }
+    .window .bar { display: flex; align-items: center; gap: .45rem; padding: .75rem 1rem; background: #ECEAF3; border-bottom: 1px solid #DEDBE8; }
+    .window .bar i { width: 10px; height: 10px; border-radius: 50%; background: #D3CFE0; }
+    .window .bar span { margin-left: .6rem; font-size: .78rem; color: #8A86A0; font-weight: 500; }
+    .window .doc { padding: 1.6rem 1.6rem 9.5rem; font-size: .98rem; min-height: 300px; }
+    .doc .to { font-size: .8rem; color: #8A86A0; margin-bottom: .9rem; }
+    .doc .txt { line-height: 1.65; transition: background .25s; border-radius: 4px; }
+    .doc .txt.sel { background: #CDBEFB; }
+    .doc .txt.flash { animation: flash 1s var(--ease); }
+    @keyframes flash { 0% { background: #D8F5E8; } 100% { background: transparent; } }
+
+    .keys {
+      position: absolute; left: 1.4rem; bottom: 1.2rem; display: flex; gap: .35rem; align-items: center;
+      font-size: .8rem; opacity: 0; transform: translateY(6px); transition: .25s var(--ease);
+    }
+    .keys.on { opacity: 1; transform: none; }
+    .keys .kbd { background: #fff; color: #2A2538; border-color: #D6D1E6; }
+    .keys .kbd.press { transform: translateY(2px); border-bottom-width: 1px; }
+
+    .pop {
+      position: absolute; right: -1.6rem; bottom: -2.2rem; width: 330px; z-index: 2;
+      background: #12101C; color: var(--text); border: 1px solid #3B2E68; border-radius: 14px;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .3), 0 0 60px -20px rgba(139, 92, 246, .55);
+      opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .22s var(--ease), transform .22s var(--ease), width .3s var(--ease), border-radius .3s;
+      font-size: 13px;
+    }
+    .pop.on { opacity: 1; transform: none; }
+    .pop.pill { width: 220px; border-radius: 99px; }
+    .pop .pill-row { display: none; align-items: center; gap: .6rem; height: 40px; padding: 0 .5rem 0 .9rem; }
+    .pop.pill .pill-row { display: flex; }
+    .pop.pill .card-body { display: none; }
+    .pop img { width: 16px; height: 16px; }
+    .shimmer {
+      flex: 1; font-weight: 500;
+      background: linear-gradient(90deg, #7F72A8 0%, #7F72A8 35%, #E4DBFF 50%, #7F72A8 65%, #7F72A8 100%);
+      background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shimmer 1.6s linear infinite;
+    }
+    @keyframes shimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+    .stop { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+    .stop i { width: 8px; height: 8px; border-radius: 2px; background: #fff; }
+    .card-body { padding: .85rem .95rem .9rem; }
+    .pop-head { display: flex; align-items: center; gap: .45rem; font-weight: 600; font-size: 12.5px; }
+    .badge { font-size: 9px; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 5px; background: linear-gradient(135deg, #9F7AFA, #7C3AED); color: #fff; }
+    .pop-head .x { margin-left: auto; color: var(--dim); }
+    .ask { margin-top: .6rem; display: flex; align-items: center; gap: .4rem; height: 30px; padding: 0 .6rem; background: #181524; border: 1px solid #2A2540; border-radius: 9px; color: var(--dim); font-size: 12px; }
+    .ask b { color: var(--accent); font-weight: 400; }
+    .bar2 { height: 2px; margin: .6rem 0 .5rem; background: #241F38; border-radius: 2px; overflow: hidden; position: relative; }
+    .bar2::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: slide 1.1s var(--ease) infinite; }
+    .bar2.idle { background: transparent; }
+    .bar2.idle::after { display: none; }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    .result { min-height: 40px; line-height: 1.55; font-size: 13px; }
+    .result.typing::after { content: ""; display: inline-block; width: 6px; height: 13px; margin-left: 2px; vertical-align: -2px; border-radius: 2px; background: var(--accent); animation: blink .9s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: .6rem; padding-top: .6rem; border-top: 1px solid #241F38; }
+    .chip { font-size: 11px; font-weight: 500; color: var(--muted); padding: 3px 9px; border-radius: 99px; background: #181524; border: 1px solid #2A2540; }
+    .foot { display: flex; justify-content: flex-end; align-items: center; gap: .4rem; margin-top: .7rem; font-size: 12px; }
+    .foot .c { color: var(--muted); padding: 0 .5rem; }
+    .foot .r { color: #fff; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: linear-gradient(135deg, #9466F8, #7C3AED); transition: transform .12s, filter .12s; }
+    .foot .r.press { transform: scale(.94); filter: brightness(1.2); }
+
+    /* ---------- works in ---------- */
+    .apps { padding: 2.5rem 0 1rem; }
+    .apps p { text-align: center; color: var(--dim); font-size: .85rem; margin-bottom: 1.2rem; }
+    .apps .row { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+    .apps .row span { padding: .5rem 1rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); font-size: .9rem; font-weight: 500; background: rgba(255,255,255,.015); }
+
+    /* ---------- problem / solution ---------- */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .panel { border-radius: var(--radius); padding: 2rem; border: 1px solid var(--line); background: var(--card); }
+    .panel.good { border-color: rgba(139, 92, 246, .35); background: linear-gradient(180deg, rgba(139, 92, 246, .09), var(--card) 60%); }
+    .panel h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.3rem; }
+    .panel .tag { font-size: .72rem; font-weight: 600; padding: .2rem .55rem; border-radius: 6px; }
+    .panel .tag.bad { background: rgba(255, 138, 138, .1); color: #FF9C9C; }
+    .panel .tag.ok { background: rgba(110, 231, 183, .1); color: var(--ok); }
+    .steps-list { list-style: none; display: grid; gap: .55rem; counter-reset: s; }
+    .steps-list li { counter-increment: s; display: flex; gap: .75rem; align-items: center; color: var(--muted); font-size: .96rem; }
+    .steps-list li::before { content: counter(s); width: 1.6rem; height: 1.6rem; flex: none; display: grid; place-items: center; border-radius: 50%; font-size: .75rem; font-weight: 600; background: var(--card-2); border: 1px solid var(--line); color: var(--dim); }
+    .panel.good .steps-list li { color: var(--text); }
+    .panel.good .steps-list li::before { background: rgba(139, 92, 246, .18); border-color: rgba(139, 92, 246, .4); color: var(--accent-soft); }
+    .panel .time { margin-top: 1.4rem; font-size: .88rem; color: var(--dim); }
+    .panel.good .time { color: var(--accent-soft); }
+
+    /* ---------- features bento ---------- */
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.1rem; }
+    .f { grid-column: span 2; border-radius: var(--radius); padding: 1.7rem; background: var(--card); border: 1px solid var(--line); position: relative; overflow: hidden; transition: border-color .25s, transform .25s var(--ease); }
+    .f:hover { border-color: var(--line-2); transform: translateY(-3px); }
+    .f.wide { grid-column: span 3; }
+    .f .ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 1.1rem; color: var(--accent-soft); background: rgba(139, 92, 246, .12); border: 1px solid rgba(139, 92, 246, .25); }
+    .f p { color: var(--muted); font-size: .94rem; margin-top: .45rem; }
+    .f .mini { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.1rem; }
+    .f .mini span { font-size: .78rem; padding: .25rem .65rem; border-radius: 99px; background: var(--card-2); border: 1px solid var(--line); color: var(--muted); }
+    .f.glow::before { content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -110px; background: radial-gradient(circle, rgba(139, 92, 246, .28), transparent 70%); pointer-events: none; }
+    .lang-demo { margin-top: 1.1rem; display: grid; gap: .45rem; font-size: .86rem; }
+    .lang-demo div { padding: .55rem .8rem; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); }
+    .lang-demo .in { color: var(--dim); }
+    .lang-demo .out { color: var(--text); border-color: rgba(139, 92, 246, .35); }
+
+    /* ---------- how ---------- */
+    .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .how .s { text-align: center; padding: 2.2rem 1.6rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+    .how .n { width: 44px; height: 44px; margin: 0 auto 1.2rem; display: grid; place-items: center; border-radius: 50%; font-weight: 700; color: #fff; background: linear-gradient(135deg, #9A6BFA, #7C3AED); box-shadow: 0 8px 24px -6px rgba(124, 58, 237, .7); }
+    .how p { color: var(--muted); font-size: .93rem; margin-top: .4rem; }
+
+    /* ---------- use cases ---------- */
+    .uses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+    .use { padding: 1.6rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+    .use .emoji { font-size: 1.6rem; }
+    .use h3 { margin: .7rem 0 .4rem; }
+    .use p { color: var(--muted); font-size: .92rem; }
+
+    /* ---------- pricing ---------- */
+    .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; max-width: 880px; margin: 0 auto; }
+    .plan { border-radius: 22px; padding: 2.2rem; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .plan.pro { border-color: rgba(139, 92, 246, .55); background: linear-gradient(180deg, rgba(139, 92, 246, .13), var(--card) 55%); position: relative; box-shadow: 0 30px 80px -40px rgba(139, 92, 246, .6); }
+    .plan .ribbon { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: .72rem; font-weight: 700; letter-spacing: .06em; padding: .35rem .8rem; border-radius: 99px; color: #fff; background: linear-gradient(135deg, #9A6BFA, #7C3AED); white-space: nowrap; }
+    .plan .name { font-weight: 600; color: var(--muted); }
+    .plan .price { font-size: 3rem; font-weight: 800; letter-spacing: -.04em; margin: .4rem 0 .2rem; }
+    .plan .price small { font-size: 1rem; font-weight: 500; color: var(--dim); letter-spacing: 0; }
+    .plan .desc { color: var(--muted); font-size: .94rem; }
+    .plan ul { list-style: none; display: grid; gap: .7rem; margin: 1.8rem 0 2rem; flex: 1; }
+    .plan li { display: flex; gap: .65rem; align-items: flex-start; font-size: .95rem; }
+    .plan li svg { flex: none; margin-top: .2rem; color: var(--ok); }
+    .plan li.off { color: var(--dim); }
+    .plan li.off svg { color: var(--dim); }
+    .plan .btn { width: 100%; }
+    .plan .note { text-align: center; font-size: .8rem; color: var(--dim); margin-top: .9rem; }
+
+    /* ---------- faq ---------- */
+    .faq { max-width: 760px; margin: 0 auto; display: grid; gap: .7rem; }
+    .q { border-radius: 14px; background: var(--card); border: 1px solid var(--line); overflow: hidden; transition: border-color .2s; }
+    .q.open { border-color: var(--line-2); }
+    .q button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 1.3rem; font-weight: 600; }
+    .q button svg { flex: none; transition: transform .25s var(--ease); color: var(--dim); }
+    .q.open button svg { transform: rotate(45deg); color: var(--accent-soft); }
+    .q .a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease); }
+    .q.open .a { grid-template-rows: 1fr; }
+    .q .a > div { overflow: hidden; color: var(--muted); padding: 0 1.3rem; }
+    .q.open .a > div { padding-bottom: 1.2rem; }
+
+    /* ---------- final cta ---------- */
+    .final { text-align: center; }
+    .final .box { border-radius: 28px; padding: 4.5rem 2rem; position: relative; overflow: hidden; border: 1px solid rgba(139, 92, 246, .35); background: radial-gradient(700px 300px at 50% 0%, rgba(139, 92, 246, .3), transparent 70%), var(--bg-2); }
+    .final p { color: var(--muted); margin: 1rem auto 2rem; max-width: 30rem; }
+    .final .cta-row { justify-content: center; }
+
+    /* ---------- footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 2.5rem 0; color: var(--dim); font-size: .9rem; }
+    footer .inner { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: space-between; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+    footer a:hover { color: var(--text); }
+
+    /* ---------- video modal ---------- */
+    .modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.5rem; background: rgba(5, 4, 10, .82); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .modal.on { opacity: 1; pointer-events: auto; }
+    .modal .frame { width: min(960px, 100%); aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); transform: scale(.96); transition: transform .3s var(--ease); background: #000; }
+    .modal.on .frame { transform: none; }
+    .modal iframe { width: 100%; height: 100%; border: 0; }
+    .modal .close { position: absolute; top: 1.2rem; right: 1.2rem; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); border: 1px solid var(--line); color: var(--text); cursor: pointer; }
+
+    /* ---------- reveal ---------- */
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } * { animation: none !important; } }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 980px) {
+      .hero .grid { grid-template-columns: 1fr; }
+      .demo { max-width: 560px; margin: 1rem auto 3rem; }
+      .bento { grid-template-columns: 1fr 1fr; }
+      .f, .f.wide { grid-column: span 1; }
+      .uses { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 680px) {
+      section { padding: 4.5rem 0; }
+      .compare, .how, .pricing, .bento, .uses { grid-template-columns: 1fr; }
+      .pop { right: -.4rem; width: 290px; }
+      .window .doc { padding-bottom: 11rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═════════ NAV ═════════ -->
+<nav class="nav" id="nav">
+  <div class="container inner">
+    <a href="#" class="brand"><img src="logo.png" alt="" /> AI Rewriter</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="https://drive.google.com/file/d/1sOvEo5ivHBBzwpyVUeoB90huuvvV-Asy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download free</a>
+  </div>
+</nav>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero">
+  <div class="container grid">
+    <div class="rv">
+      <span class="eyebrow"><span class="dot"></span> 100% offline · private by design</span>
+      <h1>Rewrite any text,<br><span class="grad">anywhere</span> on Windows.</h1>
+      <p class="lead">Select text in any app, press <span class="kbd">Ctrl</span> + <span class="kbd">Space</span>, and get a clearer, sharper version in seconds. The AI runs on your PC — nothing is ever uploaded.</p>
+      <div class="cta-row">
+        <a href="https://drive.google.com/file/d/1sOvEo5ivHBBzwpyVUeoB90huuvvV-Asy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download for Windows
+        </a>
+        <button class="btn btn-ghost" id="watchDemoBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Watch demo
+        </button>
+      </div>
+      <div class="trust">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> Free version forever</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> No account needed</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> Windows 10 &amp; 11</span>
+      </div>
+    </div>
+
+    <div class="demo rv" aria-hidden="true">
+      <div class="window">
+        <div class="bar"><i></i><i></i><i></i><span id="appName">Gmail — New message</span></div>
+        <div class="doc">
+          <div class="to" id="docTo">To: team@company.com</div>
+          <p class="txt" id="docTxt">hey team cant make it to tmrw meeting cuz im sick, will send the notes later sry</p>
+        </div>
+      </div>
+      <div class="keys" id="keys"><span class="kbd" id="k1">Ctrl</span> + <span class="kbd" id="k2">Space</span></div>
+
+      <div class="pop pill" id="pop">
+        <div class="pill-row">
+          <img src="logo.png" alt="" />
+          <span class="shimmer">Generating…</span>
+          <span class="stop"><i></i></span>
+        </div>
+        <div class="card-body">
+          <div class="pop-head"><img src="logo.png" alt="" /> AI Rewriter <span class="badge">PRO</span><span class="x">✕</span></div>
+          <div class="ask"><b>✦</b> Ask AI to edit… e.g. make it funnier</div>
+          <div class="bar2" id="bar2"></div>
+          <div class="result" id="result"></div>
+          <div class="chips"><span class="chip">Fix grammar</span><span class="chip">More friendly</span><span class="chip">Make it shorter</span></div>
+          <div class="foot"><span class="c">Cancel</span><span class="r" id="replaceBtn">Replace</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ WORKS IN ═════════ -->
+<div class="apps container rv">
+  <p>Works wherever you can select text</p>
+  <div class="row">
+    <span>Gmail</span><span>Outlook</span><span>Microsoft Word</span><span>Slack</span><span>WhatsApp</span><span>Notion</span><span>Chrome &amp; Edge</span><span>Teams</span><span>Discord</span>
+  </div>
+</div>
+
+<!-- ═════════ PROBLEM / SOLUTION ═════════ -->
+<section>
+  <div class="container">
+    <div class="section-head rv">
+      <h2>Stop the <span class="grad">copy-paste dance</span>.</h2>
+      <p>Rewriting with browser chatbots breaks your flow every single time.</p>
+    </div>
+    <div class="compare">
+      <div class="panel rv">
+        <h3>With a chatbot <span class="tag bad">~45 seconds</span></h3>
+        <ol class="steps-list">
+          <li>Copy your text</li>
+          <li>Open a browser tab</li>
+          <li>Paste it and type a prompt</li>
+          <li>Wait, then copy the answer</li>
+          <li>Switch back to your app</li>
+          <li>Paste and fix the formatting</li>
+        </ol>
+        <p class="time">…and your private text just went to someone's server.</p>
+      </div>
+      <div class="panel good rv">
+        <h3>With AI Rewriter <span class="tag ok">~3 seconds</span></h3>
+        <ol class="steps-list">
+          <li>Select your text</li>
+          <li>Press <span class="kbd">Ctrl</span> + <span class="kbd">Space</span></li>
+          <li>Click Replace</li>
+        </ol>
+        <p class="time">Never leaves your app. Never leaves your PC.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FEATURES ═════════ -->
+<section id="features">
+  <div class="container">
+    <div class="section-head rv">
+      <h2>Everything you need to <span class="grad">write better</span>.</h2>
+      <p>One shortcut. Every writing fix you actually use.</p>
+    </div>
+    <div class="bento">
+      <div class="f wide glow rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>100% offline &amp; private</h3>
+        <p>The AI model runs entirely on your computer. Emails, contracts, research — nothing is uploaded, logged or used for training. Works on a plane, too.</p>
+      </div>
+      <div class="f wide rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg></div>
+        <h3>One-click suggestions</h3>
+        <p>The rewrites you need most, a single click away.</p>
+        <div class="mini"><span>Rewrite for clarity</span><span>Fix grammar</span><span>More professional</span><span>More friendly</span><span>Make it shorter</span><span>Make it longer</span><span>Bullet points</span><span>Turn into email</span></div>
+      </div>
+      <div class="f rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Ask AI anything</h3>
+        <p>Type your own instruction — "make it funnier", "translate to English", "add emojis".</p>
+      </div>
+      <div class="f rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <h3>Edit before you replace</h3>
+        <p>Tweak the result right in the popup, then press <span class="kbd">Ctrl</span>+<span class="kbd">↵</span> to drop it in.</p>
+      </div>
+      <div class="f rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Instant &amp; smooth</h3>
+        <p>The popup opens instantly and the answer streams in live — no waiting for a page to load.</p>
+      </div>
+      <div class="f wide rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>English, Bangla &amp; Banglish</h3>
+        <p>Writes naturally in many languages — and even turns Banglish into proper Bangla.</p>
+        <div class="lang-demo">
+          <div class="in">ami kal office e jabo na karon shorir kharap</div>
+          <div class="out">আমি কাল অফিসে যাব না কারণ আমার শরীর খারাপ।</div>
+        </div>
+      </div>
+      <div class="f wide rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M7 16h10"/></svg></div>
+        <h3>Your shortcut, your way</h3>
+        <p>Use <span class="kbd">Ctrl</span> + <span class="kbd">Space</span> or set any shortcut you like. Lives quietly in the system tray and starts with Windows if you want.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ HOW ═════════ -->
+<section id="how">
+  <div class="container">
+    <div class="section-head rv">
+      <h2>Three steps. <span class="grad">Zero friction.</span></h2>
+    </div>
+    <div class="how">
+      <div class="s rv"><div class="n">1</div><h3>Select text</h3><p>Highlight anything — an email, a message, a paragraph in Word.</p></div>
+      <div class="s rv"><div class="n">2</div><h3>Press <span class="kbd">Ctrl</span> + <span class="kbd">Space</span></h3><p>The AI starts writing instantly, right next to your cursor.</p></div>
+      <div class="s rv"><div class="n">3</div><h3>Click Replace</h3><p>Your original text is swapped for the improved version. Done.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ USE CASES ═════════ -->
+<section>
+  <div class="container">
+    <div class="section-head rv">
+      <h2>Built for people who <span class="grad">write every day</span>.</h2>
+    </div>
+    <div class="uses">
+      <div class="use rv"><div class="emoji">💼</div><h3>Professionals</h3><p>Turn quick notes into clear, polished emails and messages in one keystroke.</p></div>
+      <div class="use rv"><div class="emoji">⚖️</div><h3>Legal &amp; research</h3><p>Refine confidential documents without sending a single word to an online service.</p></div>
+      <div class="use rv"><div class="emoji">✍️</div><h3>Writers &amp; creators</h3><p>Tighten sentences and try new phrasings without breaking your writing flow.</p></div>
+      <div class="use rv"><div class="emoji">🎓</div><h3>Students</h3><p>Fix grammar and make your writing clearer — fast, free and offline.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ PRICING ═════════ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head rv">
+      <h2>Simple, <span class="grad">honest</span> pricing.</h2>
+      <p>Start free. Upgrade once, own it forever. No subscription.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan rv">
+        <div class="name">Free</div>
+        <div class="price">$0 <small>forever</small></div>
+        <p class="desc">Everything you need for everyday fixes.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Unlimited Rewrite for clarity</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Unlimited Fix grammar</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> 100% offline &amp; private</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> 3-day trial of every Pro feature</li>
+          <li class="off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Tone, length, format &amp; custom requests</li>
+        </ul>
+        <a href="https://drive.google.com/file/d/1sOvEo5ivHBBzwpyVUeoB90huuvvV-Asy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Download free</a>
+        <p class="note">No account or card required</p>
+      </div>
+
+      <div class="plan pro rv">
+        <span class="ribbon">LIFETIME · ONE-TIME PAYMENT</span>
+        <div class="name">Pro</div>
+        <div class="price">$19 <small>once</small></div>
+        <p class="desc">Every feature, every update, forever.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Everything in Free</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> All 8 one-click suggestions</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Ask AI anything — custom instructions</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Unlimited "Try again" variations</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Commercial use license</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Lifetime updates &amp; priority support</li>
+        </ul>
+        <a href="https://buy.stripe.com/5kQ4gz7yV4Zi4vafzSds407" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get Pro — $19</a>
+        <p class="note">Secure checkout with Stripe</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FAQ ═════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head rv"><h2>Questions? <span class="grad">Answers.</span></h2></div>
+    <div class="faq rv">
+      <div class="q"><button>Does AI Rewriter really work offline?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="a"><div>Yes. The AI model is installed on your PC and runs there. Your text never leaves your computer, and no internet connection is needed to rewrite.</div></div></div>
+      <div class="q"><button>Does it work in every app?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="a"><div>If you can select text, AI Rewriter can improve it — Gmail, Outlook, Word, Slack, WhatsApp, Notion, Teams, any browser and more.</div></div></div>
+      <div class="q"><button>What's free and what's Pro?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="a"><div>You get a 3-day trial of everything. After that, Rewrite and Fix grammar stay free forever. Pro unlocks all suggestions, custom "Ask AI" requests and unlimited variations for a one-time $19.</div></div></div>
+      <div class="q"><button>Why is the download about 2.5 GB?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="a"><div>The download includes the AI model itself. That's what lets everything run privately on your PC instead of on a server.</div></div></div>
+      <div class="q"><button>What PC do I need?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="a"><div>Windows 10 or 11 (64-bit), 8 GB RAM or more and about 3 GB of free disk space. No graphics card needed.</div></div></div>
+      <div class="q"><button>Windows says "Windows protected your PC". Is it safe?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="a"><div>Yes. Windows shows this for newer apps from independent developers. Click <b>More info → Run anyway</b> to install.</div></div></div>
+      <div class="q"><button>How do I get help?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="a"><div>Email <a href="mailto:officialmdmahadi@gmail.com" style="color:var(--accent-soft)">officialmdmahadi@gmail.com</a> — you'll hear back from the developer directly.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FINAL CTA ═════════ -->
+<section class="final">
+  <div class="container">
+    <div class="box rv">
+      <h2>Write better in <span class="grad">every app</span>.</h2>
+      <p>Free to start. Private by design. Ready in one shortcut.</p>
+      <div class="cta-row">
+        <a href="https://drive.google.com/file/d/1sOvEo5ivHBBzwpyVUeoB90huuvvV-Asy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download for Windows
+        </a>
+        <a href="#pricing" class="btn btn-ghost">See Pro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer>
+  <div class="container inner">
+    <a href="#" class="brand"><img src="logo.png" alt="" /> AI Rewriter</a>
+    <div class="links">
+      <a href="mailto:officialmdmahadi@gmail.com">Support</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://buy.stripe.com/dRm14naL70J25ze9buds408" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+    </div>
+    <span>© <span id="yr">2026</span> AI Rewriter · Built by Md Mahadi</span>
+  </div>
+</footer>
+
+<!-- ═════════ VIDEO MODAL ═════════ -->
+<div class="modal" id="videoModal">
+  <button class="close" id="closeVideo" aria-label="Close">✕</button>
+  <div class="frame"><iframe id="youtubePlayer" src="" title="AI Rewriter demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // nav background on scroll
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 10);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // reveal on scroll (staggered per group)
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const sibs = [...e.target.parentElement.children].filter((c) => c.classList.contains("rv"));
+      const i = Math.max(0, sibs.indexOf(e.target));
+      setTimeout(() => e.target.classList.add("in"), Math.min(i, 6) * 70);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll(".q button").forEach((b) => b.addEventListener("click", () => {
+    const q = b.parentElement, open = q.classList.contains("open");
+    document.querySelectorAll(".q").forEach((x) => x.classList.remove("open"));
+    if (!open) q.classList.add("open");
+  }));
+
+  // video modal
+  const modal = document.getElementById("videoModal"), yt = document.getElementById("youtubePlayer");
+  const openVideo = () => { modal.classList.add("on"); yt.src = "https://www.youtube.com/embed/Ty8lovwUbDc?autoplay=1&rel=0&modestbranding=1"; document.body.style.overflow = "hidden"; };
+  const closeVideo = () => { modal.classList.remove("on"); yt.src = ""; document.body.style.overflow = ""; };
+  document.getElementById("watchDemoBtn").addEventListener("click", openVideo);
+  document.getElementById("closeVideo").addEventListener("click", closeVideo);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeVideo(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("on")) closeVideo(); });
+
+  // ── live demo loop: select → Ctrl+Space → pill → stream → Replace ──
+  const SCENES = [
+    { app: "Gmail — New message", to: "To: team@company.com",
+      before: "hey team cant make it to tmrw meeting cuz im sick, will send the notes later sry",
+      after: "Hi team, I'm unwell and won't be able to join tomorrow's meeting. I'll share the notes afterwards — sorry for the inconvenience." },
+    { app: "Slack — #design", to: "Message #design",
+      before: "the new landing page looks good but i think the buttons r too small and the colors kinda clash",
+      after: "The new landing page looks great! Two small suggestions: the buttons could be a bit larger, and the colours could be tuned to clash less." },
+    { app: "WhatsApp — Client", to: "To: Rahim (Client)",
+      before: "ami kal file pathabo, ektu late hobe karon kaj baki ache",
+      after: "আমি কাল ফাইলটি পাঠাব। কিছু কাজ বাকি থাকায় একটু দেরি হতে পারে।" },
+  ];
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  async function scene(s) {
+    const pop = $("pop"), res = $("result"), txt = $("docTxt"), keys = $("keys");
+    $("appName").textContent = s.app; $("docTo").textContent = s.to;
+    txt.textContent = s.before; txt.className = "txt";
+    pop.className = "pop pill"; res.textContent = ""; $("bar2").className = "bar2";
+    await sleep(900);
+    txt.classList.add("sel"); await sleep(700);
+    keys.classList.add("on"); await sleep(250);
+    $("k1").classList.add("press"); await sleep(120); $("k2").classList.add("press"); await sleep(220);
+    $("k1").classList.remove("press"); $("k2").classList.remove("press");
+    pop.classList.add("on"); await sleep(250); keys.classList.remove("on");
+    await sleep(1000);
+    pop.classList.remove("pill"); res.classList.add("typing");
+    for (let i = 0; i <= s.after.length; i += 2) { res.textContent = s.after.slice(0, i); await sleep(22); }
+    res.textContent = s.after; res.classList.remove("typing"); $("bar2").className = "bar2 idle";
+    await sleep(1500);
+    $("replaceBtn").classList.add("press"); await sleep(160); $("replaceBtn").classList.remove("press");
+    pop.classList.remove("on");
+    txt.className = "txt flash"; txt.textContent = s.after;
+    await sleep(2600);
+  }
+  (async function loop() {
+    if (reduce) { const s = SCENES[0]; $("docTxt").textContent = s.after; return; }
+    for (let i = 0; ; i = (i + 1) % SCENES.length) await scene(SCENES[i]);
+  })();
+</script>
+</body>
+</html>
